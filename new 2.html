@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Hiền xinh gái</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #ffb6c1, #ff69b4, #000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Chữ gõ từng ký tự */
+    .typing {
+      position: absolute;
+      z-index: 10;
+      font-size: 64px;
+      font-weight: bold;
+      color: #fff;
+      text-shadow:
+        0 0 10px #ff69b4,
+        0 0 20px #ff1493,
+        0 0 40px #ff1493;
+      border-right: 4px solid #fff;
+      padding-right: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      animation: caret 0.7s step-end infinite;
+    }
+
+    @keyframes caret {
+      50% { border-color: transparent; }
+    }
+
+    /* Trái tim nền màu hồng */
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      color: pink;
+      opacity: 0.8;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+      }
+      20% { opacity: 1; }
+      to {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="typing" id="text"></div>
+
+  <script>
+    /* ====== HIỆU ỨNG GÕ CHỮ ====== */
+    const text = "Hiền xinh gái";
+    let index = 0;
+    const speed = 350; // tốc độ gõ (ms)
+    const element = document.getElementById("text");
+
+    function typeText() {
+      if (index < text.length) {
+        element.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeText, speed);
+      }
+    }
+
+    typeText();
+
+    /* ====== NỀN TIM HỒNG BAY ====== */
+    const totalHearts = 60;
+
+    for (let i = 0; i < totalHearts; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💗";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = 10 + Math.random() * 30 + "px";
+      heart.style.animationDuration = 5 + Math.random() * 5 + "s";
+      heart.style.animationDelay = Math.random() * 5 + "s";
+
+      document.body.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>
